@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddTransient<IclassService,classService>();
-builder.Services.AddTransient<IClassRepositories,ClassRepositories>();
+builder.Services.AddTransient<IUserRepositories,UserRepositories>();
 builder.Services.AddTransient<IStromgPassService,StromgPassService>();
 
 var app = builder.Build();

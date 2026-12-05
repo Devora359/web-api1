@@ -10,9 +10,9 @@ namespace Services
     public class classService : IclassService
     {
 
-        IClassRepositories repository;
+        IUserRepositories repository;
 
-        public classService(IClassRepositories repository)
+        public classService(IUserRepositories repository)
         {
             this.repository = repository;
         }

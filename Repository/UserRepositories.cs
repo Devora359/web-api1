@@ -1,0 +1,40 @@
+﻿using Entities;
+using MyWebApi.Models.Database;
+using Repositories.Models;
+using Repositories.Models.Database;
+using System.Text.Json;
+//using User = Entities.User;
+
+
+
+
+namespace Repositories
+{
+    public class UserRepositories : IUserRepositories
+    {
+        ShopContext _context;
+        public UserRepositories(ShopContext context)
+        {
+            _context = context;
+        }
+        public async Task<User> AddUser(User user)
+        {
+            await _context.Users.AddAsync(user);
+            await _context.SaveChangesAsync();
+            return user;
+        }
+        public User GetUser(userLogin loginuser)
+        {
+            User user = _context.Users.FirstOrDefault(u => u.Email == loginuser.email && u.Password == loginuser.password);
+            return user;
+            //User user = _context.Users.ToList().Find(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
+            //return user;
+        }
+        public async Task UpdateUser(int id, User updateuser)
+        {
+            _context.Users.Update(updateuser);
+            await _context.SaveChangesAsync();
+        }
+    }
+
+}
