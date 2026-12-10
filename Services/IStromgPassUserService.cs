@@ -1,6 +1,6 @@
 ﻿namespace Services
 {
-    public interface IStromgPassService
+    public interface IStromgPassUserService
     {
         int GetStrongPass(string password);
     }

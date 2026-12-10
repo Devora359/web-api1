@@ -1,11 +1,11 @@
-﻿using MyWebApi.Models.Database;
+﻿using Repositories.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Repositories
+namespace Services
 {
-    public interface ICategoryRepository
+    public interface ICategoryService
     {
         Task<IEnumerable<Category>> GetCategories();
     }

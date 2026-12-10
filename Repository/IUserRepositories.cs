@@ -1,5 +1,4 @@
-﻿using Entities;
-using MyWebApi.Models.Database;
+﻿
 using Repositories.Models;
 
 namespace Repositories

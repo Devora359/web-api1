@@ -1,4 +1,4 @@
-﻿namespace Entities
+﻿namespace Repositories.Models
 {
     public class userLogin
     {

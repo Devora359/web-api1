@@ -1,7 +1,6 @@
-﻿using Entities;
-using MyWebApi.Models.Database;
+﻿//using MyWebApi.Models;
 using Repositories.Models;
-using Repositories.Models.Database;
+using Repositories.Models;
 using System.Text.Json;
 //using User = Entities.User;
 

@@ -11,9 +11,9 @@ namespace MyWebApi.Controllers
     {
 
 
-        IStromgPassService stromgPassService;
+        IStromgPassUserService stromgPassService;
 
-        public passwordController(IStromgPassService stromgPassService)
+        public passwordController(IStromgPassUserService stromgPassService)
         {
             this.stromgPassService= stromgPassService;
         }

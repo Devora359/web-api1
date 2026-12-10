@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using Services;
-using Entities;
+using Repositories.Models;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace MyWebApi.Controllers
@@ -11,12 +11,12 @@ namespace MyWebApi.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        IclassService classService;
+        IUserService usersService;
 
 
-        public UsersController(IclassService classService)
+        public UsersController(IUserService usersService)
         {
-            this.classService = classService;
+            this.usersService = usersService;
         }
         // GET: api/<UsersController>
         [HttpGet]
@@ -24,39 +24,32 @@ namespace MyWebApi.Controllers
         {
             return new string[] { "value1", "value2" };
         }
-        string filePath = "file.txt";
+        
 
-        // GET api/<UsersController>/5
-        [HttpGet("{id}")]
-        public ActionResult<User> Get(int id)
-        {
-            return Ok(classService.GetUserById(id));
-        }
+        
         // POST api/<UsersController>
         [HttpPost]
-        public ActionResult<User> Post([FromBody] User user)
+        public async Task<ActionResult<User>> Post([FromBody] User user)
         {
-            user= classService.AddUser(user);
-            return CreatedAtAction(nameof(Get), new { id = user.userId },
-            user);
-
+            user = await usersService.AddUser(user);
+            return CreatedAtAction(nameof(Get), new { id = user.UserId }, user);
         }
 
         [HttpPost("login")]
         public ActionResult<User> Post([FromBody] userLogin loginUser)
         {
-           
-            if (classService.AddUserLogin(loginUser) != null)
-                return Ok(classService.AddUserLogin(loginUser));
-            return NotFound();
-
+            User user = usersService.GetUser(loginUser);
+            if (user == null)
+                return NotFound();
+            return Ok(user);
         }
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] User userToUpdate)
+        public async Task<ActionResult> Put(int id, [FromBody] User userToUpdate)
         {
-            classService.updateUser(id, userToUpdate);
+            await usersService.updateUser(id, userToUpdate);
+            return Ok();
 
         }
 

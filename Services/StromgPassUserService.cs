@@ -5,7 +5,7 @@ using Zxcvbn;
 
 namespace Services
 {
-    public class StromgPassService : IStromgPassService
+    public class StromgPassUserService : IStromgPassUserService
     {
         public int GetStrongPass(string password)
         {

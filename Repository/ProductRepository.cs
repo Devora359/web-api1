@@ -1,11 +1,9 @@
-﻿using MyWebApi.Models.Database;
-using Repositories.Models.Database;
+﻿//using MyWebApi.Models.Database;
+using Microsoft.EntityFrameworkCore;
+using Repositories.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
-
-
-
 
 
 
