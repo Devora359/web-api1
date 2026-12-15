@@ -1,23 +1,21 @@
-﻿using Repositories;
+using DTOs;
+using Repositories;
 using Repositories.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Services
 {
-    public class CategoryService: ICategoryService
+    public class CategoryService : ICategoryService
     {
         private ICategoryRepository categoriesRepository;
-
 
         public CategoryService(ICategoryRepository categoriesRepository)
         {
             this.categoriesRepository = categoriesRepository;
         }
-        public async Task<IEnumerable<Category>> GetCategories()
+        public async Task<List<CategoryDTO>> GetCategories()
         {
-            return await categoriesRepository.GetCategories();
+            IEnumerable<Category> categories = await categoriesRepository.GetCategories();
+            return categories.Select(category => category.ToDTO()).ToList();
         }
     }
 }

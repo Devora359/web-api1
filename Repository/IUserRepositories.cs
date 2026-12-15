@@ -1,4 +1,3 @@
-﻿
 using Repositories.Models;
 
 namespace Repositories
@@ -6,7 +5,8 @@ namespace Repositories
     public interface IUserRepositories
     {
         Task<User> AddUser(User user);
-        User GetUser(userLogin loginuser);
-        Task UpdateUser(int id, User updateuser);
+        Task<User?> GetUserById(int id);
+        Task<User?> GetUserByEmail(string email);
+        Task UpdateUser(User user);
     }
 }

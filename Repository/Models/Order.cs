@@ -9,9 +9,9 @@ public partial class Order
 {
     public int OrderId { get; set; }
 
-    public string OrderDate { get; set; }
+    public DateOnly? OrderDate { get; set; }
 
-    public string OrderSum { get; set; }
+    public int? OrderSum { get; set; }
 
     public int? UserId { get; set; }
 

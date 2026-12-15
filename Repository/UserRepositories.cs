@@ -1,11 +1,6 @@
-﻿//using MyWebApi.Models;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Repositories.Models;
-using Repositories.Models;
-using System.Text.Json;
-//using User = Entities.User;
-
-
-
 
 namespace Repositories
 {
@@ -19,21 +14,34 @@ namespace Repositories
         public async Task<User> AddUser(User user)
         {
             await _context.Users.AddAsync(user);
-            await _context.SaveChangesAsync();
+            await SaveChanges();
             return user;
         }
-        public User GetUser(userLogin loginuser)
+        public async Task<User?> GetUserById(int id)
         {
-            User user = _context.Users.FirstOrDefault(u => u.Email == loginuser.email && u.Password == loginuser.password);
-            return user;
-            //User user = _context.Users.ToList().Find(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
-            //return user;
+            return await _context.Users.FindAsync(id);
         }
-        public async Task UpdateUser(int id, User updateuser)
+        public async Task<User?> GetUserByEmail(string email)
         {
-            _context.Users.Update(updateuser);
-            await _context.SaveChangesAsync();
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+        }
+        public async Task UpdateUser(User user)
+        {
+            _context.Users.Update(user);
+            await SaveChanges();
+        }
+
+        // The unique index on email also catches two requests that arrive at the same moment.
+        private async Task SaveChanges()
+        {
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException e) when (e.InnerException is SqlException { Number: 2601 or 2627 })
+            {
+                throw new EmailTakenException();
+            }
         }
     }
-
 }

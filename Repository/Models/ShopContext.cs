@@ -30,11 +30,9 @@ public partial class ShopContext : DbContext
             entity.ToTable("CATEGORIES");
 
             entity.Property(e => e.CategoryId)
-                .ValueGeneratedNever()
                 .HasColumnName("category_id");
             entity.Property(e => e.CategoryName)
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(50)
                 .HasColumnName("category_name");
         });
 
@@ -43,16 +41,9 @@ public partial class ShopContext : DbContext
             entity.ToTable("ORDERS");
 
             entity.Property(e => e.OrderId)
-                .ValueGeneratedNever()
                 .HasColumnName("order_id");
-            entity.Property(e => e.OrderDate)
-                .HasMaxLength(10)
-                .IsFixedLength()
-                .HasColumnName("order_date");
-            entity.Property(e => e.OrderSum)
-                .HasMaxLength(10)
-                .IsFixedLength()
-                .HasColumnName("order_sum");
+            entity.Property(e => e.OrderDate).HasColumnName("order_date");
+            entity.Property(e => e.OrderSum).HasColumnName("order_sum");
             entity.Property(e => e.UserId).HasColumnName("user_id");
 
             entity.HasOne(d => d.User).WithMany(p => p.Orders)
@@ -65,14 +56,10 @@ public partial class ShopContext : DbContext
             entity.ToTable("ORDER_ITEM");
 
             entity.Property(e => e.OrderItemId)
-                .ValueGeneratedNever()
                 .HasColumnName("order_item_id");
             entity.Property(e => e.OrderId).HasColumnName("order_id");
             entity.Property(e => e.ProductId).HasColumnName("product_id");
-            entity.Property(e => e.Quantity)
-                .HasMaxLength(10)
-                .IsFixedLength()
-                .HasColumnName("quantity");
+            entity.Property(e => e.Quantity).HasColumnName("quantity");
 
             entity.HasOne(d => d.Order).WithMany(p => p.OrderItems)
                 .HasForeignKey(d => d.OrderId)
@@ -88,24 +75,17 @@ public partial class ShopContext : DbContext
             entity.ToTable("PRODUCT");
 
             entity.Property(e => e.ProductId)
-                .ValueGeneratedNever()
                 .HasColumnName("product_id");
             entity.Property(e => e.CategoryId).HasColumnName("category_id");
             entity.Property(e => e.Description)
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(500)
                 .HasColumnName("description");
             entity.Property(e => e.ImageUrl)
-                .HasMaxLength(50)
-                .IsFixedLength()
+                .HasMaxLength(300)
                 .HasColumnName("image_url");
-            entity.Property(e => e.Price)
-                .HasMaxLength(10)
-                .IsFixedLength()
-                .HasColumnName("price");
+            entity.Property(e => e.Price).HasColumnName("price");
             entity.Property(e => e.ProductName)
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(100)
                 .HasColumnName("product_name");
 
             entity.HasOne(d => d.Category).WithMany(p => p.Products)
@@ -118,23 +98,18 @@ public partial class ShopContext : DbContext
             entity.ToTable("USERS");
 
             entity.Property(e => e.UserId)
-                .ValueGeneratedNever()
                 .HasColumnName("user_id");
             entity.Property(e => e.Email)
-                .HasMaxLength(20)
-                .IsFixedLength()
+                .HasMaxLength(100)
                 .HasColumnName("email");
             entity.Property(e => e.FirstName)
-                .HasMaxLength(20)
-                .IsFixedLength()
+                .HasMaxLength(50)
                 .HasColumnName("first_name");
             entity.Property(e => e.LastName)
-                .HasMaxLength(10)
-                .IsFixedLength()
+                .HasMaxLength(50)
                 .HasColumnName("last_name");
             entity.Property(e => e.Password)
-                .HasMaxLength(20)
-                .IsFixedLength()
+                .HasMaxLength(200)
                 .HasColumnName("password");
         });
 

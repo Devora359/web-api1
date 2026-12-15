@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shop-database": {
+      "command": "dotnet",
+      "args": ["dab", "start", "--mcp-stdio", "role:anonymous", "--config", "dab-config.json"]
+    }
+  }
+}

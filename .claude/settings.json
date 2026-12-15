@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet format *)",
+      "Bash(dotnet run --project MyWebApi *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "PowerShell(dotnet build *)",
+      "PowerShell(dotnet test *)",
+      "PowerShell(dotnet format *)",
+      "PowerShell(dotnet run --project MyWebApi *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "mcp__shop-database__describe_entities",
+      "mcp__shop-database__read_records",
+      "mcp__shop-database__aggregate_records"
+    ],
+    "ask": [
+      "Bash(sqlcmd *)",
+      "Bash(git push *)",
+      "PowerShell(sqlcmd *)",
+      "PowerShell(git push *)",
+      "Edit(Database/**)",
+      "Edit(Repository/Models/**)",
+      "Edit(MyWebApi/appsettings*.json)",
+      "Edit(dab-config.json)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "PowerShell(Remove-Item * -Recurse *)",
+      "PowerShell(git push --force *)",
+      "PowerShell(git reset --hard *)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/secrets.json)"
+    ]
+  }
+}

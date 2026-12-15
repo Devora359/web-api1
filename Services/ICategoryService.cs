@@ -1,12 +1,9 @@
-﻿using Repositories.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using DTOs;
 
 namespace Services
 {
     public interface ICategoryService
     {
-        Task<IEnumerable<Category>> GetCategories();
+        Task<List<CategoryDTO>> GetCategories();
     }
 }
