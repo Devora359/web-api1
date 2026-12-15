@@ -1,7 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Services;
-using Zxcvbn;
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace MyWebApi.Controllers
 {
@@ -9,48 +7,18 @@ namespace MyWebApi.Controllers
     [ApiController]
     public class passwordController : ControllerBase
     {
-
-
         IStromgPassUserService stromgPassService;
 
         public passwordController(IStromgPassUserService stromgPassService)
         {
-            this.stromgPassService= stromgPassService;
-        }
-        // GET: api/<passwordController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<passwordController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
+            this.stromgPassService = stromgPassService;
         }
 
         // POST api/<passwordController>
         [HttpPost]
-
         public IActionResult Post([FromBody] string password)
         {
-        
             return Ok(stromgPassService.GetStrongPass(password));
-
-        }
-
-        // PUT api/<passwordController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<passwordController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }

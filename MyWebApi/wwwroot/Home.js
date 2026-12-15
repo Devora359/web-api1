@@ -10,7 +10,7 @@ const post = async () => {
 
 
     const user = {
-        email: email, password: password, firstname: firstname, familyname: familyname
+        email: email, password: password, firstName: firstname, lastName: familyname
     };
     
     try {
@@ -29,10 +29,10 @@ const post = async () => {
         if (!response.ok)
         {
 
-            throw new Error("error in AddDetailsToServer");
+            throw new Error(await readError(response, "Registration failed"));
         }
         else
-        alert("נרשמת בהצלחה!")
+        alert("You have registered successfully!")
     }
     catch (e) {
         alert(e.message);
@@ -66,13 +66,13 @@ const login = async () => {
 
         if (!response.ok) {
 
-            throw new Error("error finding details");
+            throw new Error(response.status === 401 ? "Incorrect email or password" : await readError(response, "Login failed"));
         }
         else {
 
             const user = await response.json();
             sessionStorage.setItem("user",JSON.stringify(user))
-            alert("התחברת בהצלחה!")
+            alert("You have logged in successfully!")
 
 
 
@@ -92,7 +92,6 @@ const login = async () => {
 const strongPassword = async () => {
 
     const password = document.querySelector("#password").value
-    const passProgress = document.querySelector("#passProgress").value
     try {
         const response = await fetch("api/password", {
             
@@ -108,7 +107,7 @@ const strongPassword = async () => {
 
         if (!response.ok) {
 
-            throw new Error("error chaking password");
+            throw new Error("error checking password");
         }
         else {
             alert("check your password...")

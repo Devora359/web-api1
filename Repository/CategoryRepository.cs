@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Repositories
 {
-    internal class CategoryRepository: ICategoryRepository
+    public class CategoryRepository: ICategoryRepository
     {
         ShopContext _context;
 

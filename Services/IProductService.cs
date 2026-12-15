@@ -1,13 +1,10 @@
-﻿using Repositories.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using DTOs;
 
 namespace Services
 {
     public interface IProductService
     {
-        Task<(List<Product> items, int totalcount)> GetProducts(int position,
-            int skip, string? desc, int?[] categoryids, int? minprice, int? maxprice);
+        Task<ProductsPageDTO> GetProducts(int position, int skip, string? desc, int?[] categoryids, int? minprice, int? maxprice);
+        Task<ProductDTO?> GetProductById(int id);
     }
 }

@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+using DTOs;
 using Microsoft.AspNetCore.Mvc;
-using Repositories.Models;
 using Services;
 
 namespace MyWebApi.Controllers
@@ -18,14 +17,9 @@ namespace MyWebApi.Controllers
 
         // GET: api/<CategoriesController>
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Category>>> Get()
+        public async Task<ActionResult<List<CategoryDTO>>> Get()
         {
-            IEnumerable<Category> categories = await categoriesService.GetCategories();
-            if (categories == null)
-                return NotFound();
-            return Ok(categories);
-
+            return Ok(await categoriesService.GetCategories());
         }
-
     }
 }

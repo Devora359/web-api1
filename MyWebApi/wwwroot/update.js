@@ -1,48 +1,41 @@
-﻿const user1 = JSON.parse(sessionStorage.getItem("user"));
+const user1 = JSON.parse(sessionStorage.getItem("user"));
 
-const firstname = document.querySelector("#firstname")
-const familyname = document.querySelector("#familyname")
-const password = document.querySelector("#password")
-const email = document.querySelector("#email")
+if (!user1) {
+    alert("Please log in first")
+    window.location.href = "home.html"
+}
+else {
+    document.querySelector("#email").value = user1.email ?? ""
+    document.querySelector("#firstname").value = user1.firstName ?? ""
+    document.querySelector("#familyname").value = user1.lastName ?? ""
 
-email.value = user1.email
-firstname.value = user1.firstname
-familyname.value = user1.familyname
-password.value = user1.password
-
-document.querySelector("#welcome").textContent =
-    `Hello ${user1.firstname}, you succeeded login!`;
+    document.querySelector("#welcome").textContent =
+        `Hello ${user1.firstName ?? ""}, you succeeded login!`;
+}
 
 const updat = async () => {
-    const userId = user1.userId
-    const firstname = document.querySelector("#firstname").value
-    const familyname = document.querySelector("#familyname").value
-    const password = document.querySelector("#password").value
-    const email = document.querySelector("#email").value
     const updateUser = {
-        email: email || user1.email,
-        password: password || user1.password,
-        firstname: firstname || user1.firstname,
-        familyname: familyname || user1.familyname,
-        userId: user1.userId
+        email: document.querySelector("#email").value || user1.email,
+        password: document.querySelector("#password").value || null,
+        firstName: document.querySelector("#firstname").value || user1.firstName,
+        lastName: document.querySelector("#familyname").value || user1.lastName
     }
-   
+
     try {
-        const response = await fetch(`api/Users/${userId}`, {
+        const response = await fetch(`api/Users/${user1.userId}`, {
             method: "PUT",
             headers: {
                 'Content-Type': "application/json"
             },
             body: JSON.stringify(updateUser)
-
         })
+        if (response.status === 401)
+            throw new Error("Please log in again")
         if (!response.ok)
-            throw new Error("error changing details")
-        else {
+            throw new Error(await readError(response, "Updating your details failed"))
 
-            sessionStorage.setItem("user", JSON.stringify(updateUser));
-            alert("הפרטים עודכנו")
-        }
+        sessionStorage.setItem("user", JSON.stringify(await response.json()));
+        alert("Your details have been updated")
     }
     catch (error) {
         alert(error.message)

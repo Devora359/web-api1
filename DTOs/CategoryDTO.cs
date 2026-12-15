@@ -1,4 +1,4 @@
-﻿namespace DTOs
+namespace DTOs
 {
-    public record CategoryDTO(string name);
+    public record CategoryDTO(int CategoryId, string? CategoryName);
 }

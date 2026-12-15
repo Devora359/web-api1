@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Repositories.Models;
+using System.ComponentModel.DataAnnotations;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Services;
 
 namespace MyWebApi.Controllers
@@ -15,23 +16,24 @@ namespace MyWebApi.Controllers
             this.productService = productService;
         }
 
-        // GET: api/<ProductsController>
+        // GET: api/<ProductsController>?position=1&skip=10
+        // position is the page number (starting at 1), skip is the page size.
         [HttpGet]
-        public async Task<ActionResult<(List<Product> items, int totalcount)>> Get([FromQuery] int position, [FromQuery] int skip, [FromQuery] string? desc,
-            [FromQuery] int?[] categoryids, [FromQuery] int? minprice, [FromQuery] int? maxprice)
+        public async Task<ActionResult<ProductsPageDTO>> Get([FromQuery] string? desc, [FromQuery] int?[] categoryids,
+            [FromQuery] int? minprice, [FromQuery] int? maxprice,
+            [FromQuery, Range(1, 1000000)] int position = 1, [FromQuery, Range(1, 100)] int skip = 10)
         {
-            (List<Product> items, int totalcount) products = await productService.GetProducts(position, skip, desc, categoryids, minprice, maxprice);
-            if (products.items == null)
-                return NotFound();
-            return Ok(products);
+            return Ok(await productService.GetProducts(position, skip, desc, categoryids, minprice, maxprice));
         }
 
         // GET api/<ProductsController>/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public async Task<ActionResult<ProductDTO>> Get(int id)
         {
-            return "value";
+            ProductDTO? product = await productService.GetProductById(id);
+            if (product == null)
+                return NotFound();
+            return Ok(product);
         }
-
     }
 }
